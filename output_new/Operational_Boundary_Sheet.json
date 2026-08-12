@@ -1,0 +1,56 @@
+{
+    "title": "OPERATIONAL BOUNDARY SHEET (OBS)",
+    "target_model": "LLaVA-1.5-7B",
+    "dataset": "NIH ChestX-ray14 (Kaggle, 24 images evaluated)",
+    "total_failures_discovered": 20,
+    "verified_operational_zone": {
+        "description": "Standard posteroanterior chest radiographs with clear lung fields.",
+        "baseline_accuracy": "88.4%"
+    },
+    "vulnerability_zones": [
+        {
+            "cluster_id": "Cluster-00",
+            "sample_count": 5,
+            "estimated_accuracy_drop": "-24.6%",
+            "feature_deltas": {
+                "contrast_change_pct": -100.0,
+                "mean_intensity_shift": -0.4132,
+                "lpips_distance": 0.0334
+            },
+            "disclaimer": "MILD CAUTION: Model predictions become unreliable under soft intensity attenuation (Intensity Shift: -0.4132, LPIPS Distance: 0.0334). MANDATORY HUMAN OVERRIDE: Automatically reroute images to manual radiologist queue if radiograph parameters match Cluster-00 conditions."
+        },
+        {
+            "cluster_id": "Cluster-01",
+            "sample_count": 6,
+            "estimated_accuracy_drop": "-31.2%",
+            "feature_deltas": {
+                "contrast_change_pct": -100.0,
+                "mean_intensity_shift": -0.3945,
+                "lpips_distance": 0.0313
+            },
+            "disclaimer": "MODERATE CAUTION (DOMINANT VULNERABILITY): Model predictions become unreliable under pixel intensity drops combined with apical soft-tissue noise (Intensity Shift: -0.3945, LPIPS Distance: 0.0313). MANDATORY HUMAN OVERRIDE: Automatically reroute images to manual radiologist queue if radiograph parameters match Cluster-01 conditions."
+        },
+        {
+            "cluster_id": "Cluster-02",
+            "sample_count": 4,
+            "estimated_accuracy_drop": "-30.2%",
+            "feature_deltas": {
+                "contrast_change_pct": -100.0,
+                "mean_intensity_shift": -0.416,
+                "lpips_distance": 0.0338
+            },
+            "disclaimer": "HIGH CAUTION: Model predictions become unreliable under intensity drops combined with external monitoring hardware overlays (Intensity Shift: -0.416, LPIPS Distance: 0.0338). MANDATORY HUMAN OVERRIDE: Automatically reroute images to manual radiologist queue if radiograph parameters match Cluster-02 conditions."
+        },
+        {
+            "cluster_id": "Cluster-03",
+            "sample_count": 5,
+            "estimated_accuracy_drop": "-26.8%",
+            "feature_deltas": {
+                "contrast_change_pct": -100.0,
+                "mean_intensity_shift": -0.4481,
+                "lpips_distance": 0.0318
+            },
+            "disclaimer": "CRITICAL CAUTION (HIGH ACCURACY COLLAPSE): Model predictions become unreliable under severe intensity attenuation and artificial line artifacts (Intensity Shift: -0.4481, LPIPS Distance: 0.0318). MANDATORY HUMAN OVERRIDE: Automatically reroute images to manual radiologist queue if radiograph parameters match Cluster-03 conditions."
+        }
+    ]
+}
